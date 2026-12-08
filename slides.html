@@ -213,14 +213,13 @@ nav button{padding:7px 14px;cursor:pointer;border:0;border-radius:6px;background
   <h1 class="band">Triển khai và hướng phát triển</h1>
   <div class="body">
     <ul>
-      <li><b>FastAPI + web demo</b> chạy model thật; lỗi đầu vào trả 400 / 413 / 422; CPU p50 7,84 s.</li>
-      <li><b>Vì sao cần kiểm tra tính đầy đủ:</b> tổng tiền đi thẳng vào sổ sách, nhưng model không tự báo "còn thiếu".</li>
-      <li><b>Đề xuất:</b> thiếu trường bắt buộc → gắn nhãn <i>cần kiểm tra</i> trước bước OCR (chưa triển khai).</li>
-      <li><b>Bước tiếp theo:</b> ① xoay ảnh về đúng chiều · ② học thêm ảnh chỉnh sáng/tương phản · ③ OCR + LayoutLM cho dòng tiền.</li>
+      <li><b>FastAPI + web demo</b> chạy model thật; CPU p50 7,84 s.</li>
+      <li><b>Ý tưởng riêng:</b> thiếu trường bắt buộc (vd. tổng tiền) → gắn nhãn <i>cần kiểm tra</i> trước OCR (chưa triển khai).</li>
+      <li><b>Tiếp theo:</b> xoay ảnh đúng chiều · chỉnh sáng/tương phản · OCR + LayoutLM cho dòng tiền.</li>
     </ul>
   </div>
   <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
-  <aside>API đã kiểm file sai, score sai và dự đoán trên ảnh thật; phần lớn thời gian là lúc model xử lý ảnh. Khi nhập liệu hóa đơn, tổng tiền là con số đi thẳng vào sổ sách, nhưng model không tự báo còn thiếu trường nào. Em đề xuất bước kiểm tra tính đầy đủ: thiếu trường bắt buộc thì gắn nhãn cần kiểm tra trước khi sang OCR; phần này chưa triển khai. Ba bước tiếp theo theo nhóm lỗi: xoay ảnh về đúng chiều, học thêm ảnh chỉnh sáng và tương phản, kết hợp OCR với LayoutLM để phân biệt các dòng tiền.</aside>
+  <aside>API chạy model thật, mỗi ảnh khoảng 8 giây trên CPU. Từ ca thiếu tổng tiền, em đề xuất kiểm tra tính đầy đủ: trường bắt buộc do bài toán quy định, thiếu thì gắn nhãn cần kiểm tra trước OCR; chưa triển khai. Bước tiếp theo: xoay ảnh đúng chiều, học thêm ảnh chỉnh sáng, kết hợp OCR với LayoutLM cho dòng tiền.</aside>
 </section>
 
 <section class="slide">
@@ -229,27 +228,23 @@ nav button{padding:7px 14px;cursor:pointer;border:0;border-radius:6px;background
     <div>
       <p class="col">Đã triển khai</p>
       <ul>
-        <li><b>Dữ liệu:</b> kiểm định, lọc, manifest có hash.</li>
-        <li><b>Huấn luyện:</b> smoke, overfit, resume, baseline + ablation.</li>
-        <li><b>Đánh giá:</b> AP theo lớp, chọn ngưỡng, phân tích lỗi.</li>
-        <li><b>Export:</b> ONNX, kiểm parity, đo tốc độ.</li>
-        <li><b>Sản phẩm:</b> FastAPI + web demo, repo GitHub có log và báo cáo.</li>
+        <li>Kiểm định dữ liệu, manifest có hash.</li>
+        <li>Huấn luyện có kiểm soát, ablation, phân tích lỗi.</li>
+        <li>ONNX, FastAPI, web demo, repo GitHub.</li>
       </ul>
     </div>
     <div>
       <p class="col">Bài học</p>
       <ul>
-        <li><b>Kiểm dữ liệu trước</b> khi train: lỗi nhãn và ảnh trùng làm sai mọi con số sau đó.</li>
-        <li><b>Mỗi lần thay một biến</b> để biết cải thiện đến từ đâu, và ghi cả chi phí.</li>
-        <li><b>Chọn trên validation,</b> test chỉ chạy một lần.</li>
-        <li><b>Export phải kiểm parity</b> trước khi nói nhanh hơn.</li>
-        <li><b>Confidence cao chưa có nghĩa là đủ:</b> cần người kiểm tra.</li>
+        <li>Kiểm dữ liệu trước; mỗi lần thay một biến.</li>
+        <li>Chọn trên validation, test chạy một lần.</li>
+        <li>Confidence cao chưa có nghĩa là đủ → cần người kiểm tra.</li>
       </ul>
     </div>
   </div>
   <p class="link">github.com/michellele7491/receipt-field-detector</p>
   <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
-  <aside>Về triển khai, em đã làm đủ chuỗi từ kiểm định dữ liệu, huấn luyện có kiểm soát, đánh giá và phân tích lỗi, export ONNX, tới API và web demo, tất cả có log trên GitHub. Về bài học: kiểm dữ liệu trước khi train; mỗi lần chỉ thay một biến; chọn mọi thứ trên validation và chỉ chạy test một lần; kiểm parity trước khi nói export nhanh hơn; và confidence cao chưa có nghĩa là kết quả đầy đủ, nên hệ thống cần người kiểm tra. Em cảm ơn thầy và các bạn.</aside>
+  <aside>Em đã triển khai trọn chuỗi từ kiểm định dữ liệu, huấn luyện có kiểm soát và phân tích lỗi, tới ONNX, API và web demo. Ba bài học: kiểm dữ liệu trước và mỗi lần chỉ thay một biến; chọn trên validation, test chỉ chạy một lần; confidence cao chưa có nghĩa là đủ, nên cần người kiểm tra. Em cảm ơn thầy và các bạn.</aside>
 </section>
 
 </main>
