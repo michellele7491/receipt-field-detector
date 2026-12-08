@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+.env
+.DS_Store
+data/raw/*
+data/manifests/*
+!data/manifests/.gitkeep
+outputs/*
+!outputs/.gitkeep
+*.pt
+*.pth
+*.onnx
+*.zip
+
+# Receipt screenshots for local presentation; excluded from source release.
+docs/assets/
+
+# Ghi chép cá nhân, không đưa lên repository
+STATUS.md
+ON_TAP_DU_AN.md
+PRESENTATION.md

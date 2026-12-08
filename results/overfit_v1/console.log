@@ -1,0 +1,231 @@
+Subset: {"SELLER": 13, "ADDRESS": 19, "TIMESTAMP": 21, "TOTAL_COST": 24}
+Downloading: "https://download.pytorch.org/models/fasterrcnn_resnet50_fpn_coco-258fb6c6.pth" to /root/.cache/torch/hub/checkpoints/fasterrcnn_resnet50_fpn_coco-258fb6c6.pth
+
+  0%|          | 0.00/160M [00:00<?, ?B/s]
+  4%|▍         | 6.50M/160M [00:00<00:02, 68.0MB/s]
+  8%|▊         | 13.0M/160M [00:00<00:02, 66.9MB/s]
+ 17%|█▋        | 27.4M/160M [00:00<00:01, 105MB/s] 
+ 25%|██▍       | 39.5M/160M [00:00<00:01, 113MB/s]
+ 34%|███▍      | 54.2M/160M [00:00<00:00, 128MB/s]
+ 43%|████▎     | 68.8M/160M [00:00<00:00, 136MB/s]
+ 52%|█████▏    | 82.8M/160M [00:00<00:00, 139MB/s]
+ 60%|██████    | 96.1M/160M [00:00<00:00, 117MB/s]
+ 69%|██████▊   | 110M/160M [00:00<00:00, 123MB/s] 
+ 76%|███████▌  | 122M/160M [00:01<00:00, 125MB/s]
+ 84%|████████▍ | 134M/160M [00:01<00:00, 122MB/s]
+ 92%|█████████▏| 146M/160M [00:01<00:00, 123MB/s]
+ 99%|█████████▉| 158M/160M [00:01<00:00, 123MB/s]
+100%|██████████| 160M/160M [00:01<00:00, 120MB/s]
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.00s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=0.07s).
+Accumulating evaluation results...
+DONE (t=0.02s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.000
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.000
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.000
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.000
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.000
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.000
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.000
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.000
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.000
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.000
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.000
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.000
+Initial subset AP: 0.0
+{"step": 1, "train_loss": 7.063271522521973, "loss_components": {"loss_classifier": 2.005366325378418, "loss_box_reg": 0.05948316305875778, "loss_objectness": 4.584613800048828, "loss_rpn_box_reg": 0.41380810737609863}, "grad_norm_before_clip": 191.13284301757812, "lr": 0.000125, "step_seconds": 0.8809716939999817}
+{"step": 10, "train_loss": 6.664485931396484, "loss_components": {"loss_classifier": 1.9490972757339478, "loss_box_reg": 0.11223523318767548, "loss_objectness": 4.181939125061035, "loss_rpn_box_reg": 0.4212139844894409}, "grad_norm_before_clip": 92.53404235839844, "lr": 0.00125, "step_seconds": 0.4714798040000687}
+{"step": 20, "train_loss": 1.8226083517074585, "loss_components": {"loss_classifier": 1.1409358978271484, "loss_box_reg": 0.21775174140930176, "loss_objectness": 0.21691814064979553, "loss_rpn_box_reg": 0.24700258672237396}, "grad_norm_before_clip": 18.17856216430664, "lr": 0.0025, "step_seconds": 0.3908895389999998}
+{"step": 30, "train_loss": 1.2516191005706787, "loss_components": {"loss_classifier": 0.4529051184654236, "loss_box_reg": 0.33275657892227173, "loss_objectness": 0.1899554282426834, "loss_rpn_box_reg": 0.2760019302368164}, "grad_norm_before_clip": 10.777822494506836, "lr": 0.0025, "step_seconds": 0.3745347450000054}
+{"step": 40, "train_loss": 1.0610934495925903, "loss_components": {"loss_classifier": 0.4692566990852356, "loss_box_reg": 0.3372453451156616, "loss_objectness": 0.08388407528400421, "loss_rpn_box_reg": 0.1707073450088501}, "grad_norm_before_clip": 5.272309303283691, "lr": 0.0025, "step_seconds": 0.4076323220000404}
+{"step": 50, "train_loss": 0.9222404956817627, "loss_components": {"loss_classifier": 0.381449818611145, "loss_box_reg": 0.2711627781391144, "loss_objectness": 0.08425530791282654, "loss_rpn_box_reg": 0.18537259101867676}, "grad_norm_before_clip": 4.66636848449707, "lr": 0.0025, "step_seconds": 0.4982668029999786}
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.00s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=0.06s).
+Accumulating evaluation results...
+DONE (t=0.02s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.016
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.039
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.008
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.003
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.017
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.044
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.015
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.134
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.214
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.100
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.265
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.184
+Step 50: subset AP=0.0158; checkpoint saved
+{"step": 60, "train_loss": 0.8598430752754211, "loss_components": {"loss_classifier": 0.3867149353027344, "loss_box_reg": 0.3175170421600342, "loss_objectness": 0.07542175054550171, "loss_rpn_box_reg": 0.08018934726715088}, "grad_norm_before_clip": 4.1425251960754395, "lr": 0.0025, "step_seconds": 0.39671866199989836}
+{"step": 70, "train_loss": 1.0705387592315674, "loss_components": {"loss_classifier": 0.46424704790115356, "loss_box_reg": 0.4758666753768921, "loss_objectness": 0.026520228013396263, "loss_rpn_box_reg": 0.10390475392341614}, "grad_norm_before_clip": 3.7884154319763184, "lr": 0.0025, "step_seconds": 0.4054473189999044}
+{"step": 80, "train_loss": 0.6630989909172058, "loss_components": {"loss_classifier": 0.31728869676589966, "loss_box_reg": 0.24211984872817993, "loss_objectness": 0.023111935704946518, "loss_rpn_box_reg": 0.0805785059928894}, "grad_norm_before_clip": 3.022226572036743, "lr": 0.0025, "step_seconds": 0.5169922039999619}
+{"step": 90, "train_loss": 0.925125241279602, "loss_components": {"loss_classifier": 0.40528520941734314, "loss_box_reg": 0.3870033919811249, "loss_objectness": 0.03126940131187439, "loss_rpn_box_reg": 0.10156729817390442}, "grad_norm_before_clip": 3.082815170288086, "lr": 0.0025, "step_seconds": 0.5207084209999948}
+{"step": 100, "train_loss": 0.8000277876853943, "loss_components": {"loss_classifier": 0.3701164126396179, "loss_box_reg": 0.37886175513267517, "loss_objectness": 0.022010410204529762, "loss_rpn_box_reg": 0.029039252549409866}, "grad_norm_before_clip": 2.6616263389587402, "lr": 0.0025, "step_seconds": 0.5386225720000084}
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.00s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=0.06s).
+Accumulating evaluation results...
+DONE (t=0.03s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.199
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.323
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.227
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.233
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.263
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.195
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.139
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.541
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.605
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.550
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.675
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.591
+Step 100: subset AP=0.1993; checkpoint saved
+{"step": 110, "train_loss": 0.7566468119621277, "loss_components": {"loss_classifier": 0.34154635667800903, "loss_box_reg": 0.3371291160583496, "loss_objectness": 0.010909244418144226, "loss_rpn_box_reg": 0.06706207990646362}, "grad_norm_before_clip": 5.234315395355225, "lr": 0.0025, "step_seconds": 0.42353218300002027}
+{"step": 120, "train_loss": 0.7436619997024536, "loss_components": {"loss_classifier": 0.33151423931121826, "loss_box_reg": 0.34227272868156433, "loss_objectness": 0.01420098077505827, "loss_rpn_box_reg": 0.05567404627799988}, "grad_norm_before_clip": 3.757631540298462, "lr": 0.0025, "step_seconds": 0.42471028900001784}
+{"step": 130, "train_loss": 0.6016801595687866, "loss_components": {"loss_classifier": 0.2591155171394348, "loss_box_reg": 0.25015631318092346, "loss_objectness": 0.042590491473674774, "loss_rpn_box_reg": 0.04981779307126999}, "grad_norm_before_clip": 3.4854307174682617, "lr": 0.0025, "step_seconds": 0.43076126199991904}
+{"step": 140, "train_loss": 0.775126039981842, "loss_components": {"loss_classifier": 0.3281788229942322, "loss_box_reg": 0.39090365171432495, "loss_objectness": 0.01401389017701149, "loss_rpn_box_reg": 0.04202966392040253}, "grad_norm_before_clip": 2.929389715194702, "lr": 0.0025, "step_seconds": 0.5615158289999727}
+{"step": 150, "train_loss": 0.6712406277656555, "loss_components": {"loss_classifier": 0.2749088704586029, "loss_box_reg": 0.3455985188484192, "loss_objectness": 0.016347156837582588, "loss_rpn_box_reg": 0.03438609838485718}, "grad_norm_before_clip": 3.19506573677063, "lr": 0.0025, "step_seconds": 0.5678080220000084}
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.00s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=0.06s).
+Accumulating evaluation results...
+DONE (t=0.03s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.398
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.632
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.408
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.551
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.554
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.397
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.356
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.696
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.710
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.775
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.734
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.704
+Step 150: subset AP=0.3975; checkpoint saved
+{"step": 160, "train_loss": 0.5479119420051575, "loss_components": {"loss_classifier": 0.22448430955410004, "loss_box_reg": 0.2687143385410309, "loss_objectness": 0.011656830087304115, "loss_rpn_box_reg": 0.04305650666356087}, "grad_norm_before_clip": 2.9774951934814453, "lr": 0.0025, "step_seconds": 0.4518516410000757}
+{"step": 170, "train_loss": 0.4165295362472534, "loss_components": {"loss_classifier": 0.16009366512298584, "loss_box_reg": 0.2152368426322937, "loss_objectness": 0.012296167202293873, "loss_rpn_box_reg": 0.028902871534228325}, "grad_norm_before_clip": 3.944758176803589, "lr": 0.0025, "step_seconds": 0.6020228499999121}
+{"step": 180, "train_loss": 0.47443467378616333, "loss_components": {"loss_classifier": 0.18853327631950378, "loss_box_reg": 0.24635936319828033, "loss_objectness": 0.003990734927356243, "loss_rpn_box_reg": 0.0355512760579586}, "grad_norm_before_clip": 3.694976568222046, "lr": 0.0025, "step_seconds": 0.5966092029999572}
+{"step": 190, "train_loss": 0.41299551725387573, "loss_components": {"loss_classifier": 0.14043113589286804, "loss_box_reg": 0.22556069493293762, "loss_objectness": 0.006429603789001703, "loss_rpn_box_reg": 0.04057405889034271}, "grad_norm_before_clip": 4.24758768081665, "lr": 0.0025, "step_seconds": 0.5347793180000053}
+{"step": 200, "train_loss": 0.40327030420303345, "loss_components": {"loss_classifier": 0.1555783748626709, "loss_box_reg": 0.21498876810073853, "loss_objectness": 0.0028751271311193705, "loss_rpn_box_reg": 0.029828054830431938}, "grad_norm_before_clip": 4.2581048011779785, "lr": 0.0025, "step_seconds": 0.6226857949999385}
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.00s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=0.05s).
+Accumulating evaluation results...
+DONE (t=0.03s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.622
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.877
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.682
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.875
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.774
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.614
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.452
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.752
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.752
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.875
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.832
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.737
+Step 200: subset AP=0.6216; checkpoint saved
+{"step": 210, "train_loss": 0.37534087896347046, "loss_components": {"loss_classifier": 0.12247200310230255, "loss_box_reg": 0.2121761441230774, "loss_objectness": 0.015777472406625748, "loss_rpn_box_reg": 0.024915292859077454}, "grad_norm_before_clip": 3.694042682647705, "lr": 0.0025, "step_seconds": 0.4611466090000249}
+{"step": 220, "train_loss": 0.42392730712890625, "loss_components": {"loss_classifier": 0.14247769117355347, "loss_box_reg": 0.20121127367019653, "loss_objectness": 0.011554022319614887, "loss_rpn_box_reg": 0.06868429481983185}, "grad_norm_before_clip": 11.02871036529541, "lr": 0.0025, "step_seconds": 0.49476017099993896}
+{"step": 230, "train_loss": 0.39523664116859436, "loss_components": {"loss_classifier": 0.12220744788646698, "loss_box_reg": 0.23830100893974304, "loss_objectness": 0.004812076222151518, "loss_rpn_box_reg": 0.02991613931953907}, "grad_norm_before_clip": 5.972172260284424, "lr": 0.0025, "step_seconds": 0.45394312200005515}
+{"step": 240, "train_loss": 0.3640727400779724, "loss_components": {"loss_classifier": 0.1264571249485016, "loss_box_reg": 0.18861132860183716, "loss_objectness": 0.008003374561667442, "loss_rpn_box_reg": 0.04100091755390167}, "grad_norm_before_clip": 3.8175740242004395, "lr": 0.0025, "step_seconds": 0.5842569879999928}
+{"step": 250, "train_loss": 0.32284384965896606, "loss_components": {"loss_classifier": 0.10330440104007721, "loss_box_reg": 0.1778567135334015, "loss_objectness": 0.004696323536336422, "loss_rpn_box_reg": 0.03698642551898956}, "grad_norm_before_clip": 5.776813983917236, "lr": 0.0025, "step_seconds": 0.621721058999924}
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.00s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=0.11s).
+Accumulating evaluation results...
+DONE (t=0.05s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.740
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.985
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.802
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.850
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.844
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.720
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.493
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.792
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.792
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.850
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.865
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.773
+Step 250: subset AP=0.7402; checkpoint saved
+{"step": 260, "train_loss": 0.3186889886856079, "loss_components": {"loss_classifier": 0.1046578586101532, "loss_box_reg": 0.16219347715377808, "loss_objectness": 0.010564519092440605, "loss_rpn_box_reg": 0.04127315431833267}, "grad_norm_before_clip": 5.699965476989746, "lr": 0.0025, "step_seconds": 0.4643958980000207}
+{"step": 270, "train_loss": 0.31302300095558167, "loss_components": {"loss_classifier": 0.09398556500673294, "loss_box_reg": 0.1631157398223877, "loss_objectness": 0.004014573059976101, "loss_rpn_box_reg": 0.05190711095929146}, "grad_norm_before_clip": 6.824464797973633, "lr": 0.0025, "step_seconds": 0.6376827200000434}
+{"step": 280, "train_loss": 0.22882865369319916, "loss_components": {"loss_classifier": 0.062230706214904785, "loss_box_reg": 0.14129671454429626, "loss_objectness": 0.00164517923258245, "loss_rpn_box_reg": 0.023656051605939865}, "grad_norm_before_clip": 7.241199970245361, "lr": 0.0025, "step_seconds": 0.4594544069999529}
+{"step": 290, "train_loss": 0.22034603357315063, "loss_components": {"loss_classifier": 0.07839807868003845, "loss_box_reg": 0.12017830461263657, "loss_objectness": 0.004947984591126442, "loss_rpn_box_reg": 0.016821647062897682}, "grad_norm_before_clip": 5.569068908691406, "lr": 0.0025, "step_seconds": 0.4603477030000249}
+{"step": 300, "train_loss": 0.2680586874485016, "loss_components": {"loss_classifier": 0.08342984318733215, "loss_box_reg": 0.15121106803417206, "loss_objectness": 0.0033728983253240585, "loss_rpn_box_reg": 0.030044889077544212}, "grad_norm_before_clip": 4.4419355392456055, "lr": 0.0025, "step_seconds": 0.6110762620000969}
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.00s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=0.10s).
+Accumulating evaluation results...
+DONE (t=0.06s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.815
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.992
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.909
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.900
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.875
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.808
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.541
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.858
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.858
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.900
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.895
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.850
+Step 300: subset AP=0.8154; checkpoint saved
+{
+  "diagnostic_only": true,
+  "steps_completed": 300,
+  "images": 12,
+  "loss_first_window": 5.330629986524582,
+  "loss_last_window": 0.251267958432436,
+  "window_steps": 20,
+  "initial_subset_ap": 0.0,
+  "final_subset_ap": 0.8154449456935816,
+  "head_max_abs_update": 0.03763827309012413,
+  "all_logged_gradients_finite": true,
+  "checkpoint_prediction_parity": true,
+  "interpretation": "Training subset only. Review loss, AP and overlays together; no generalization claim. Reload parity is not optimizer resume verification."
+}

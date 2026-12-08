@@ -1,0 +1,14 @@
+{
+  "diagnostic_only": true,
+  "steps_completed": 300,
+  "images": 12,
+  "loss_first_window": 5.330629986524582,
+  "loss_last_window": 0.251267958432436,
+  "window_steps": 20,
+  "initial_subset_ap": 0.0,
+  "final_subset_ap": 0.8154449456935816,
+  "head_max_abs_update": 0.03763827309012413,
+  "all_logged_gradients_finite": true,
+  "checkpoint_prediction_parity": true,
+  "interpretation": "Training subset only. Review loss, AP and overlays together; no generalization claim. Reload parity is not optimizer resume verification."
+}

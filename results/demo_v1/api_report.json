@@ -1,0 +1,82 @@
+{
+  "checkpoint_sha256": "f1c4c23343f874c70030220f5f1cb06951f35c2c2e61b7d05a41a161004561f5",
+  "device": "cpu",
+  "score": 0.8,
+  "invalid_image_status": 400,
+  "invalid_score_status": 422,
+  "warmup": 1,
+  "repeats_per_image": 3,
+  "summary_ms": {
+    "http_ms": {
+      "p50": 7842.116449999935,
+      "p95": 9571.882299400044
+    },
+    "server_ms": {
+      "p50": 7827.154561000043,
+      "p95": 9567.184715599977
+    },
+    "inference_ms": {
+      "p50": 7764.761409000016,
+      "p95": 9505.250258199952
+    }
+  },
+  "raw": [
+    {
+      "document_id": "val:0",
+      "http_ms": 10264.252581000052,
+      "server_ms": 10258.126599999969,
+      "inference_ms": 10187.46948499995
+    },
+    {
+      "document_id": "val:0",
+      "http_ms": 6975.403707999931,
+      "server_ms": 6972.769764999953,
+      "inference_ms": 6924.440541999957
+    },
+    {
+      "document_id": "val:0",
+      "http_ms": 8533.326877000036,
+      "server_ms": 8530.771888999992,
+      "inference_ms": 8481.921417999956
+    },
+    {
+      "document_id": "val:1",
+      "http_ms": 6777.544039000077,
+      "server_ms": 6774.838552000006,
+      "inference_ms": 6721.326857999998
+    },
+    {
+      "document_id": "val:1",
+      "http_ms": 8320.868316999964,
+      "server_ms": 8312.301565999973,
+      "inference_ms": 8259.610787999918
+    },
+    {
+      "document_id": "val:1",
+      "http_ms": 7842.116449999935,
+      "server_ms": 7827.154561000043,
+      "inference_ms": 7764.761409000016
+    },
+    {
+      "document_id": "val:10",
+      "http_ms": 7542.248303999941,
+      "server_ms": 7531.422626999984,
+      "inference_ms": 7455.6855629999745
+    },
+    {
+      "document_id": "val:10",
+      "http_ms": 8226.577302999998,
+      "server_ms": 8223.623980999946,
+      "inference_ms": 8161.939032999953
+    },
+    {
+      "document_id": "val:10",
+      "http_ms": 7337.775770999997,
+      "server_ms": 7334.6719260000555,
+      "inference_ms": 7276.52478199991
+    }
+  ],
+  "scope": "localhost HTTP; no browser/proxy network",
+  "app_sha256": "799a6cf9f8a47efc165e84636a3b86bd2d0e2914d82d0c83555d57a82238e8f2",
+  "demo_sha256": "adb4cb0a6ffb3b8fc33b3b060245438efbdaf2f8409e5179b59f390d919202a1"
+}

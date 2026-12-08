@@ -1,0 +1,21 @@
+{
+  "data_root": "/content/receipt-field-detector/data/raw/UIT-MLReceipts",
+  "manifest": "/content/receipt-field-detector/data/manifests/candidate_v1.jsonl",
+  "output": "/content/drive/MyDrive/Project/receipt-field-detector/outputs/baseline_v1",
+  "epochs": 12,
+  "batch_size": 2,
+  "lr": 0.0025,
+  "seed": 42,
+  "min_size": 640,
+  "max_size": 1024,
+  "brightness": 0.0,
+  "device": "cuda",
+  "smoke": false,
+  "no_pretrained": false,
+  "warmup_steps": 500,
+  "milestones": [
+    8,
+    11
+  ],
+  "clip_norm": 1.0
+}

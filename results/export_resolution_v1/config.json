@@ -1,0 +1,100 @@
+{
+  "checkpoint_sha256": "f1c4c23343f874c70030220f5f1cb06951f35c2c2e61b7d05a41a161004561f5",
+  "input_shape": [
+    1,
+    3,
+    800,
+    800
+  ],
+  "preprocessing": "RGB float32 0..1, aspect-preserving letterbox, white padding",
+  "samples": [
+    {
+      "document_id": "val:0",
+      "image_sha256": "f4f878761161e2fe96c679aebb2d590c4d17396733378624de606781dee91c46",
+      "original_size": [
+        1536,
+        2048
+      ],
+      "resized_size": [
+        600,
+        800
+      ],
+      "padding": [
+        100,
+        0
+      ]
+    },
+    {
+      "document_id": "val:1",
+      "image_sha256": "5ae8e03222e26c3ecb7e5951b748d29de5a60aa0df6b4929c1471abac270970b",
+      "original_size": [
+        1536,
+        2048
+      ],
+      "resized_size": [
+        600,
+        800
+      ],
+      "padding": [
+        100,
+        0
+      ]
+    },
+    {
+      "document_id": "val:10",
+      "image_sha256": "8e7cc5017065b8e04d40b926786e3e4862e360124f56c00309a684bf9ad0ed68",
+      "original_size": [
+        2048,
+        1536
+      ],
+      "resized_size": [
+        800,
+        600
+      ],
+      "padding": [
+        0,
+        100
+      ]
+    },
+    {
+      "document_id": "val:100",
+      "image_sha256": "56ade9fd248e55231c9fb062c7623c63c83fd2ea09a32f034e98df914c84667e",
+      "original_size": [
+        720,
+        960
+      ],
+      "resized_size": [
+        600,
+        800
+      ],
+      "padding": [
+        100,
+        0
+      ]
+    },
+    {
+      "document_id": "val:101",
+      "image_sha256": "1e94a02da88823a3fac2f5057c5ae6b52d2bed4ea719a02312549efd06e09ab0",
+      "original_size": [
+        1536,
+        2048
+      ],
+      "resized_size": [
+        600,
+        800
+      ],
+      "padding": [
+        100,
+        0
+      ]
+    }
+  ],
+  "torch": "2.14.1+cpu",
+  "torchvision": "0.29.1+cpu",
+  "onnx": "1.23.2",
+  "onnxruntime": "1.32.0",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "device": "cpu",
+  "threads": 1,
+  "opset": 17
+}

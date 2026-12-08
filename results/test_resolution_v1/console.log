@@ -1,0 +1,24 @@
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.07s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=3.80s).
+Accumulating evaluation results...
+DONE (t=0.77s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.525
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.743
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.653
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.284
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.405
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.617
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.393
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.696
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.723
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.583
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.685
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.756
+{'per_class_ap': {'SELLER': {'ap_50_95': 0.5941588287616942, 'ap_50': 0.8443394577121118}, 'ADDRESS': {'ap_50_95': 0.5420496591402634, 'ap_50': 0.8073844450256951}, 'TIMESTAMP': {'ap_50_95': 0.4410684702370027, 'ap_50': 0.6198196365788816}, 'TOTAL_COST': {'ap_50_95': 0.5246640020471155, 'ap_50': 0.6985286371300102}}, 'map_50_95': 0.525485240046519, 'map_50': 0.7425180441116745, 'max_detections': 100, 'per_field': {'SELLER': {'tp': 713, 'fp': 291, 'fn': 165, 'support': 878, 'recall': 0.8120728929384966}, 'ADDRESS': {'tp': 893, 'fp': 812, 'fn': 152, 'support': 1045, 'recall': 0.8545454545454545}, 'TIMESTAMP': {'tp': 841, 'fp': 881, 'fn': 499, 'support': 1340, 'recall': 0.6276119402985074}, 'TOTAL_COST': {'tp': 1199, 'fp': 1351, 'fn': 349, 'support': 1548, 'recall': 0.774547803617571}}, 'documents': 783, 'diagnostic_score_threshold': 0.5, 'diagnostic_iou': 0.5}

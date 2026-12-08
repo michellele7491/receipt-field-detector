@@ -1,0 +1,15 @@
+{
+  "data_root": "/content/drive/MyDrive/COLE/Project/receipt-field-detector/data/raw/UIT-MLReceipts",
+  "manifest": "/content/drive/MyDrive/COLE/Project/receipt-field-detector/data/manifests/candidate_v1.jsonl",
+  "output": "/content/drive/MyDrive/COLE/Project/receipt-field-detector/outputs/smoke_v1",
+  "epochs": 10,
+  "batch_size": 2,
+  "lr": 0.005,
+  "seed": 42,
+  "min_size": 640,
+  "max_size": 1024,
+  "brightness": 0.0,
+  "device": "cuda",
+  "smoke": true,
+  "no_pretrained": false
+}

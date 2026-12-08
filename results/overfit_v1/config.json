@@ -1,0 +1,17 @@
+{
+  "data_root": "/content/receipt-field-detector/data/raw/UIT-MLReceipts",
+  "manifest": "/content/receipt-field-detector/data/manifests/candidate_v1.jsonl",
+  "output": "/content/drive/MyDrive/Project/receipt-field-detector/outputs/overfit_v1",
+  "images": 12,
+  "steps": 300,
+  "eval_every": 50,
+  "batch_size": 2,
+  "lr": 0.0025,
+  "warmup_steps": 20,
+  "min_size": 640,
+  "max_size": 1024,
+  "seed": 42,
+  "device": "cuda",
+  "diagnostic": "overfit_train_subset",
+  "augmentation": false
+}

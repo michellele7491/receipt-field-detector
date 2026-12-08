@@ -1,0 +1,7 @@
+# Giai đoạn hiện tại: EDA/audit CPU; không cần torch, ONNX hoặc FastAPI.
+numpy==2.0.2
+Pillow==11.3.0
+matplotlib==3.9.4
+pandas==2.3.0
+jupyterlab==4.5.1
+nbformat==5.9.2

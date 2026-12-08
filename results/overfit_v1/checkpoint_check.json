@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "images": 12,
+  "per_image": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "atol": 0.0001,
+  "rtol": 0.0001
+}
