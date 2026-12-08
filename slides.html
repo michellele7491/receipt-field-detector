@@ -1,1 +1,264 @@
-<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Receipt Field Detector</title><style>body{margin:0;background:#eaf0f7;color:#13243b;font-family:Arial,sans-serif}section{display:none;box-sizing:border-box;min-height:100vh;padding:5vh 7vw 9vh;background:white}section.active{display:block}h1{font-size:clamp(28px,3.5vw,48px);margin:0 0 4vh}p,li,td,th{font-size:clamp(18px,2vw,28px);line-height:1.5}li{margin:14px 0}table{border-collapse:collapse;width:100%}td,th{padding:14px;border-bottom:1px solid #c9d7e8;text-align:left}.big{font-size:64px;color:#2259ad;margin:30px 0}.big span{font-size:28px}.flow{font-size:26px;padding:24px 0;color:#2259ad;line-height:1.8}.muted{color:#576a80;font-size:20px}img{max-height:65vh;max-width:100%;display:block;margin:auto;object-fit:contain}aside{display:none;font-size:18px;line-height:1.5;border-top:1px solid #ccc;padding-top:12px}body.notes aside{display:block}nav{position:fixed;bottom:0;background:#13243b;color:white;width:100%;padding:10px;box-sizing:border-box;display:flex;gap:15px;justify-content:center;align-items:center}button{padding:8px 16px;cursor:pointer}@media print{section,section.active{display:block;min-height:0;height:190mm;page-break-after:always;padding:12mm}nav,aside{display:none!important}img{max-height:130mm}h1{font-size:30px}p,li,td,th{font-size:18px}.big{font-size:45px}}</style><body><section class="active"><h1>Receipt Field Detector</h1><p class="lead">Phát hiện vùng thông tin trên biên lai tiếng Việt</p><p>Faster R-CNN · UIT-MLReceipts · FastAPI</p><div class="big">52.55% <span>test AP50:95</span></div><p class="muted">Le Thi Minh Tam · Mini project Computer Vision</p><aside>Tôi xây dựng detector định vị tên người bán, địa chỉ, ngày giờ và tổng thanh toán. Mục tiêu là đi từ dữ liệu đến một API có thể dùng để xem và kiểm tra vùng thông tin. Đây là hệ thống phát hiện vùng, chưa đọc chữ hay xác thực giá trị thanh toán.</aside></section><section class=""><h1>Bài toán và luồng xử lý</h1><div class="flow">Ảnh → RGB / EXIF → ResNet50 + FPN → RPN / RoI head → Box + lớp + score → API / Web</div><p>4 lớp mục tiêu; background là lớp thứ 5 của head.</p><p>AP50:95 đo chất lượng detection; latency đo khả năng phục vụ.</p><aside>Người dùng cần xác định vùng thông tin trước khi nhập liệu hoặc OCR. Backbone và FPN trích đặc trưng nhiều tỷ lệ; RPN đề xuất vùng, RoI head phân lớp và hồi quy box. Tôi đánh giá bằng AP thay vì accuracy classification vì phải đúng cả lớp và vị trí.</aside></section><section class=""><h1>Dữ liệu phải được kiểm trước training</h1><div class="big">986 / 354 / 783</div><p>Train / validation / test sau lọc</p><ul><li>2.147 ảnh, 13.072 annotation ở bản gốc sử dụng.</li><li>Review 41 ảnh; 5 exclude, 19 quarantine tổng cộng.</li><li>Manifest gắn hash; chưa xác minh hết near-duplicate và trùng cửa hàng.</li></ul><aside>Tôi kiểm ảnh, annotation, box và trùng byte, sau đó review các mẫu trực quan. Dữ liệu gốc được giữ nguyên; manifest ghi các mẫu giữ hoặc cách ly. Split sau lọc không tương đương benchmark công bố. Review mẫu không có nghĩa mọi nhãn đều đúng và kết quả chưa đại diện cho cửa hàng hoàn toàn mới.</aside></section><section class=""><h1>Baseline và một ablation có kiểm soát</h1><table><tr><th></th><th>Baseline</th><th>Ablation</th></tr><tr><td>Resize</td><td>640/1024</td><td>800/1333</td></tr><tr><td>Validation AP50:95</td><td>58.27%</td><td>59.31%</td></tr><tr><td>Train + validation</td><td>69.23 phút</td><td>93.73 phút</td></tr></table><p>Giữ 12 epoch, batch 2, seed 42, optimizer và lịch LR.</p><aside>Sau smoke và overfit tập nhỏ, tôi train baseline 12 epoch. Phân tích lỗi dẫn đến giả thuyết tăng độ phân giải có thể giữ chi tiết tốt hơn. Tôi chỉ thay chính sách resize và khởi tạo lại pretrained. AP tăng 1.04 điểm nhưng thời gian tăng khoảng 35%. ADDRESS giảm nhẹ và số bỏ sót gần như không đổi, nên tôi không kết luận mọi lỗi chữ nhỏ đã được giải quyết.</aside></section><section class=""><h1>Test cho thấy giới hạn tổng quát hóa</h1><table><tr><th>Chỉ số</th><th>Validation</th><th>Test</th></tr><tr><td>AP50:95</td><td>59.31%</td><td>52.55%</td></tr><tr><td>AP50</td><td>82.75%</td><td>74.25%</td></tr><tr><td>F1 tại score 0.8</td><td>76.57%</td><td>68.10%</td></tr></table><p>TIMESTAMP yếu nhất: test AP50:95 44.11%.</p><aside>Tôi chọn epoch 9 và ngưỡng 0.8 bằng validation trước khi đánh giá test. AP giảm 6.77 điểm trên test. Dữ liệu hiện có chưa đủ để quy toàn bộ khoảng cách này cho overfitting. TIMESTAMP yếu nhất và ngưỡng cao có thể bỏ sót vùng cần thiết. Tôi không tiếp tục chỉnh model theo test.</aside></section><section class=""><h1>Export ONNX: lợi ích nhỏ, đo đúng phạm vi</h1><table><tr><th>CPU một thread</th><th>PyTorch</th><th>ONNX</th></tr><tr><td>p50</td><td>6.368 s</td><td>5.973 s</td></tr><tr><td>p95</td><td>7.632 s</td><td>7.559 s</td></tr></table><p>Parity 5/5 ảnh · 50 lượt đo/backend · p50 giảm 6.21%</p><p class="muted">Letterbox 800×800 khác đường test; không gán AP test cho ONNX.</p><aside>Tôi kiểm ONNX checker, so box và score rồi mới benchmark. Sai số nằm trong tolerance trên năm ảnh. ONNX chỉ giảm khoảng 6% median latency trong phép đo CPU này. Do input letterbox khác preprocessing test, tôi giữ PyTorch cho API chính cho đến khi đánh giá lại mAP trên đường letterbox.</aside></section><section class=""><h1>Demo: phát hiện đủ bốn nhóm trường</h1><img onerror="this.outerHTML='<p class=&quot;muted&quot;>Ảnh demo được lưu riêng cùng tài liệu trình bày. Có thể chạy notebook 05 để xem giao diện.</p>'" src="docs/assets/demo_val0.png" alt="Demo validation 0"><p>Hai box TOTAL_COST: tên trường và giá trị.</p><aside>Ở ảnh này giao diện hiển thị đủ bốn nhóm thông tin. Hai box tổng thanh toán tương ứng phần tên trường và phần giá trị, không phải hai kết quả OCR. Confidence thể hiện điểm model, không phải xác suất đúng đã được hiệu chỉnh. Tôi có thể mở web, chọn ảnh và chạy trực tiếp ở phần này.</aside></section><section class=""><h1>Demo: confidence cao vẫn có thể bỏ sót</h1><img onerror="this.outerHTML='<p class=&quot;muted&quot;>Ảnh demo được lưu riêng cùng tài liệu trình bày. Có thể chạy notebook 05 để xem giao diện.</p>'" src="docs/assets/demo_val1.png" alt="Demo validation 1"><p>Không có TOTAL_COST tại ngưỡng 0.8.</p><aside>Ảnh hóa đơn dài cho thấy giới hạn: nhiều vùng header có confidence cao nhưng không tìm thấy tổng thanh toán ở ngưỡng đã chọn. Vì vậy, chỉ nhìn confidence của các box đã phát hiện không thể kết luận toàn bộ hóa đơn đã xử lý đầy đủ. Vì vậy kết quả cần được người dùng kiểm tra, và đây là cơ sở cho đề xuất kiểm tra tính đầy đủ.</aside></section><section class=""><h1>Triển khai và hướng phát triển</h1><ul><li>FastAPI + web đã chạy checkpoint thật.</li><li>CPU Colab HTTP localhost p50 7.84 s; p95 9.57 s.</li><li>Ý tưởng: cảnh báo thiếu trường trước OCR — chưa triển khai.</li><li>Kiểm chứng tiếp: tỷ lệ cảnh báo thừa, recall ca cần review, thời gian sửa.</li></ul><p class="muted">9 request; chưa load test hoặc dịch vụ public thường trực.</p><aside>API đã kiểm file sai, score sai và dự đoán trên ba ảnh. Phần lớn latency nằm ở inference; thời gian browser còn chịu proxy và network. Tôi đề xuất thêm cơ chế kiểm tính đầy đủ theo loại chứng từ, chuyển trường hợp thiếu thông tin cho người kiểm tra. Đây là hướng chưa triển khai và cần đo lợi ích thực tế.</aside></section><section class=""><h1>Kết luận</h1><div class="flow">Dữ liệu → baseline → lỗi → ablation → test → export → API</div><ul><li>Cải thiện có đo lường, đồng thời ghi chi phí và lỗi còn lại.</li><li>Model phục vụ kiểm tra có giám sát; chưa tự động hóa hoàn toàn.</li><li>Phân biệt chất lượng model, tương đương export và latency sản phẩm.</li></ul><aside>Bài học chính là mỗi quyết định đều dựa trên số đo: dữ liệu, ablation, ngưỡng, export. Tăng độ phân giải có lợi ích nhỏ, test vẫn có khoảng cách, và export thành công không đồng nghĩa chất lượng hoặc tốc độ sản phẩm đã được bảo đảm. Các kết quả này định hướng bước tiếp theo là kiểm tra tính đầy đủ và tích hợp OCR có đánh giá riêng.</aside></section><nav><button onclick="show(index-1)">←</button><span id="page"></span><button onclick="show(index+1)">→</button><button onclick="document.body.classList.toggle('notes')">Lời thuyết trình (N)</button></nav><script>const slides=[...document.querySelectorAll('section')];let index=0;function show(i){index=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=>s.classList.toggle('active',j===index));document.getElementById('page').textContent=`${index+1} / ${slides.length}`;}document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(index+1);if(e.key==='ArrowLeft')show(index-1);if(e.key.toLowerCase()==='n')document.body.classList.toggle('notes')});show(0);</script></body></html>
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Receipt Field Detector</title>
+<style>
+/* Bố cục theo mẫu slide khóa học: nền trắng, dải tiêu đề xanh, chữ đen dạng bullet, chân trang kẻ xanh, điểm nhấn cam. */
+:root{--blue:#3f8bfc;--blue-d:#1f63d6;--line:#5b9bf0;--orange:#e8601c;--ink:#111;--muted:#5b6675;--soft:#eef4ff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#e9edf3;font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+.deck{height:100%;display:grid;place-items:center;padding:12px 12px 64px}
+.slide{display:none;position:relative;width:min(96vw,calc((100vh - 76px)*1.4142));aspect-ratio:297/210;background:#fff;
+  box-shadow:0 2px 14px rgba(0,0,0,.12);container-type:inline-size;overflow:hidden}
+.slide.active{display:block}
+.band{position:absolute;left:1.3%;right:0;top:11.3%;height:8.7%;background:var(--blue);color:#fff;display:flex;align-items:center;
+  padding-left:4.2%;font-size:3.1cqw;font-weight:400;margin:0}
+.body{position:absolute;left:6%;right:5%;top:24.5%;bottom:17.5%}
+.body ul{margin:0;padding-left:3.2cqw}
+.body li{font-size:1.95cqw;line-height:1.6;margin:.5cqw 0}
+.body li::marker{font-size:1.5cqw}
+.body p{font-size:1.85cqw;line-height:1.6;margin:0 0 1.2cqw}
+b,strong{font-weight:700}
+.foot{position:absolute;left:2.6%;right:2.6%;bottom:9.5%;display:flex;align-items:center;gap:3%}
+.foot .who{color:var(--blue-d);font-weight:700;font-size:1.55cqw;white-space:nowrap}
+.foot .rule{flex:1;height:2px;background:var(--line)}
+.pill{position:absolute;right:5%;bottom:11%;background:var(--orange);color:#fff;font-size:1.25cqw;font-weight:700;
+  padding:.7cqw 2.2cqw;border-radius:.6cqw;z-index:2}
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:4%;align-items:start}
+.media{align-items:center;height:100%}
+table{border-collapse:collapse;width:100%;font-size:1.8cqw}
+th,td{padding:.75cqw 1.1cqw;border-bottom:1px solid #c9daf5;text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--blue-d);font-weight:700}
+td.num,th.num{text-align:right;white-space:nowrap}
+.flow{display:flex;flex-wrap:wrap;gap:.6cqw;align-items:center;font-size:1.4cqw;margin:0 0 2.4cqw}
+.flow span{border:2px solid var(--blue);color:var(--blue-d);border-radius:.6cqw;padding:.5cqw .9cqw;font-weight:700;background:#fff;white-space:nowrap}
+.flow i{color:var(--blue);font-style:normal;font-weight:700}
+.note{color:var(--muted);font-size:1.45cqw;margin-top:1.2cqw}
+.shot{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.shot img{max-width:100%;max-height:100%;object-fit:contain;border:1px solid #d6e2f5}
+.shot .alt{color:var(--muted);font-size:1.6cqw;text-align:center;border:2px dashed #c9daf5;padding:4cqw 3cqw}
+.ok{color:#1f8a4c;font-weight:700}
+.col{color:var(--orange);font-weight:700;font-size:2cqw;margin:0 0 .8cqw}
+.link{position:absolute;left:6%;bottom:13.5%;margin:0;color:var(--muted);font-size:1.45cqw}
+/* Trang bìa */
+.cover .globe{position:absolute;left:-12%;top:8%;width:52%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,#b9cdf0 18%,transparent 22%) 0 0/1.6cqw 1.6cqw;
+  -webkit-mask:radial-gradient(circle at 50% 50%,#000 0,#000 45%,transparent 70%);mask:radial-gradient(circle at 50% 50%,#000 0,#000 45%,transparent 70%);opacity:.75}
+.cover .course{position:absolute;left:13%;top:28%;color:var(--blue-d);font-weight:700;font-size:3.6cqw;letter-spacing:.05cqw}
+.cover .topic{position:absolute;left:23%;top:41%;color:var(--orange);font-size:3.4cqw}
+.cover .sub{position:absolute;left:23%;top:50.5%;right:8%;color:#333;font-size:1.9cqw;line-height:1.5}
+.cover .flow{position:absolute;left:23%;right:6%;top:62%;font-size:1.45cqw}
+.cover .name{position:absolute;right:8%;top:78%;color:var(--blue);font-size:2.9cqw}
+aside{display:none}
+body.notes aside{display:block;position:fixed;left:50%;transform:translateX(-50%);bottom:56px;width:min(92vw,980px);
+  background:#fffbe9;border:1px solid #e6d58f;padding:10px 14px;font-size:15px;line-height:1.5;z-index:5}
+nav{position:fixed;bottom:0;left:0;right:0;height:52px;background:#1d2b44;color:#fff;display:flex;gap:14px;justify-content:center;align-items:center;font-size:15px}
+nav button{padding:7px 14px;cursor:pointer;border:0;border-radius:6px;background:#3f8bfc;color:#fff;font-size:15px}
+@media print{
+  @page{size:A4 landscape;margin:0}
+  html,body{background:#fff}.deck{display:block;padding:0}
+  .slide,.slide.active{display:block;width:297mm;box-shadow:none;page-break-after:always}
+  nav,aside{display:none!important}
+}
+</style>
+</head>
+<body>
+<main class="deck">
+
+<section class="slide cover active">
+  <div class="globe" aria-hidden="true"></div>
+  <div class="course">KHÓA HỌC AI ENGINEER</div>
+  <div class="topic">Receipt Field Detector</div>
+  <div class="sub">Mini project cuối module Computer Vision: phát hiện bốn vùng thông tin trên ảnh biên lai tiếng Việt.</div>
+  <div class="flow"><span>Dữ liệu</span><i>→</i><span>Huấn luyện</span><i>→</i><span>Đánh giá</span><i>→</i><span>Export ONNX</span><i>→</i><span>API + Web demo</span></div>
+  <div class="name">Lê Thị Minh Tâm</div>
+  <aside>Xin chào thầy và các bạn, em là Lê Thị Minh Tâm. Dự án của em là Receipt Field Detector: phát hiện bốn vùng thông tin trên ảnh biên lai tiếng Việt. Em đã đi trọn vòng đời của một dự án CV, từ kiểm định dữ liệu, huấn luyện, đánh giá và phân tích lỗi, tới export ONNX, API và web demo.</aside>
+</section>
+
+<section class="slide">
+  <h1 class="band">Bài toán và luồng xử lý</h1>
+  <div class="body">
+    <div class="flow"><span>Ảnh</span><i>→</i><span>RGB / EXIF</span><i>→</i><span>ResNet50 + FPN</span><i>→</i><span>RPN / RoI head</span><i>→</i><span>Box + lớp + score</span><i>→</i><span>API / Web</span></div>
+    <ul>
+      <li><b>Người dùng:</b> người nhập liệu cần tìm nhanh vùng thông tin trước bước OCR.</li>
+      <li><b>Đầu ra:</b> box cho 4 lớp SELLER, ADDRESS, TIMESTAMP, TOTAL_COST.</li>
+      <li><b>Metric:</b> AP50:95 (đúng cả lớp và vị trí box); latency cho phần triển khai.</li>
+      <li><b>Model:</b> Faster R-CNN ResNet50-FPN, pretrained COCO, fine-tune 5 lớp (4 lớp + nền).</li>
+    </ul>
+  </div>
+  <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
+  <aside>Người dùng cần xác định vùng thông tin trước khi nhập liệu hoặc OCR. Backbone và FPN trích đặc trưng nhiều tỷ lệ; RPN đề xuất vùng, RoI head phân lớp và hồi quy box. Em đánh giá bằng AP thay vì accuracy vì phải đúng cả lớp và vị trí.</aside>
+</section>
+
+<section class="slide">
+  <h1 class="band">Dữ liệu được kiểm định trước khi train</h1>
+  <div class="body two">
+    <ul>
+      <li><b>UIT-MLReceipts:</b> 2.147 ảnh, 13.072 vùng nhãn; nghiên cứu phi thương mại.</li>
+      <li><b>Kiểm tra tự động:</b> trùng byte giữa split, ảnh lệch kích thước, box lỗi.</li>
+      <li><b>Review trực quan</b> 41 ảnh; 5 loại, 19 cách ly; manifest có hash.</li>
+      <li><b>Không augmentation ngẫu nhiên:</b> lật/xoay làm ngược chữ, tạo biên lai không có thật.</li>
+    </ul>
+    <table>
+      <tr><th>Split sau lọc</th><th class="num">Ảnh</th></tr>
+      <tr><td>Train</td><td class="num">986</td></tr>
+      <tr><td>Validation</td><td class="num">354</td></tr>
+      <tr><td>Test</td><td class="num">783</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
+  <aside>Em kiểm ảnh, annotation, box và trùng byte, sau đó review các mẫu trực quan. Dữ liệu gốc được giữ nguyên; manifest ghi các mẫu giữ hoặc cách ly. Em không dùng lật hay xoay vì làm ngược chữ và bố cục; ảnh chỉ resize giữ tỷ lệ.</aside>
+</section>
+
+<section class="slide">
+  <h1 class="band">Baseline và một ablation có kiểm soát</h1>
+  <div class="body two">
+    <ul>
+      <li><b>Trước khi train thật:</b> smoke test, overfit tập nhỏ, kiểm tra resume.</li>
+      <li><b>Quan sát:</b> box chữ nhỏ (trung vị ~23–25 px) bị bỏ sót.</li>
+      <li><b>Thay đúng một biến:</b> độ phân giải 640/1024 → 800/1333.</li>
+      <li><b>Giữ nguyên:</b> 12 epoch, batch 2, seed 42, optimizer, lịch LR.</li>
+    </ul>
+    <table>
+      <tr><th></th><th class="num">Baseline</th><th class="num">Ablation</th></tr>
+      <tr><td>Resize</td><td class="num">640/1024</td><td class="num">800/1333</td></tr>
+      <tr><td>Val AP50:95</td><td class="num">58,27%</td><td class="num">59,31%</td></tr>
+      <tr><td>Thời gian train</td><td class="num">69 phút</td><td class="num">94 phút</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
+  <aside>Sau smoke và overfit tập nhỏ, em train baseline 12 epoch. Phân tích lỗi dẫn đến giả thuyết tăng độ phân giải giữ chi tiết chữ nhỏ tốt hơn. Em chỉ thay chính sách resize. AP tăng 1,04 điểm, TIMESTAMP tăng 1,9 điểm, box thừa giảm 67, đổi lại thời gian tăng khoảng 35%.</aside>
+</section>
+
+<section class="slide">
+  <h1 class="band">Đánh giá trên test và phân tích lỗi</h1>
+  <div class="body two">
+    <div>
+      <ul>
+        <li><b>Model và ngưỡng 0,8</b> chọn trên validation; test chạy một lần.</li>
+        <li><b>Nhầm dòng tiền:</b> thuế, tiền mặt, tiền thối bị nhận là tổng tiền.</li>
+        <li><b>Chuỗi số</b> (điện thoại, mã hóa đơn) bị nhận là TIMESTAMP.</li>
+        <li><b>Bỏ sót</b> ở ảnh chữ nhạt, ảnh xoay ngược.</li>
+      </ul>
+    </div>
+    <table>
+      <tr><th>Chỉ số</th><th class="num">Validation</th><th class="num">Test</th></tr>
+      <tr><td>AP50:95</td><td class="num">59,31%</td><td class="num">52,55%</td></tr>
+      <tr><td>AP50</td><td class="num">82,75%</td><td class="num">74,25%</td></tr>
+      <tr><td>F1 @ 0,8</td><td class="num">76,57%</td><td class="num">68,10%</td></tr>
+      <tr><td>TIMESTAMP AP50:95</td><td class="num">—</td><td class="num">44,11%</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
+  <aside>Em chọn epoch 9 và ngưỡng 0,8 bằng validation trước khi đánh giá test. Test thấp hơn validation khoảng 6,8 điểm; dữ liệu chưa đủ để kết luận nguyên nhân. Lỗi lặp lại theo nhóm: nhầm dòng tiền, chuỗi số bị nhận là thời gian, bỏ sót ảnh chữ nhạt hoặc xoay. Detector chỉ nhìn hình nên yếu ở chỗ cần hiểu nghĩa của chữ. Em không chỉnh model theo test.</aside>
+</section>
+
+<section class="slide">
+  <h1 class="band">Export ONNX: kiểm parity rồi mới đo tốc độ</h1>
+  <div class="body two">
+    <ul>
+      <li><b>ONNX opset 17</b>, ONNX checker đạt.</li>
+      <li><b>Parity 5/5 ảnh:</b> box lệch tối đa 0,00034 px.</li>
+      <li><b>50 lượt đo</b> mỗi backend, CPU 1 luồng.</li>
+      <li>Letterbox 800×800 khác đường đánh giá test, nên API vẫn dùng PyTorch.</li>
+    </ul>
+    <table>
+      <tr><th>CPU 1 luồng</th><th class="num">PyTorch</th><th class="num">ONNX</th></tr>
+      <tr><td>p50</td><td class="num">6,37 s</td><td class="num">5,97 s</td></tr>
+      <tr><td>p95</td><td class="num">7,63 s</td><td class="num">7,56 s</td></tr>
+      <tr><td>Thay đổi p50</td><td class="num"></td><td class="num">−6,21%</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
+  <aside>Em kiểm ONNX checker, so box và score rồi mới benchmark. Sai số nằm trong tolerance trên năm ảnh. ONNX giảm khoảng 6% thời gian trung vị. Vì input letterbox khác preprocessing test, em giữ PyTorch cho API chính cho tới khi đánh giá lại AP trên đường letterbox.</aside>
+</section>
+
+<section class="slide">
+  <h1 class="band">Demo: phát hiện đủ bốn nhóm trường</h1>
+  <div class="body">
+    <div class="two media">
+      <div class="shot"><img src="docs/assets/demo_val0.png" alt="Web demo trên ảnh validation 0" onerror="this.outerHTML='&lt;div class=&quot;alt&quot;&gt;Ảnh demo lưu riêng cùng tài liệu trình bày. Chạy notebook 05 để xem giao diện.&lt;/div&gt;'"></div>
+      <ul>
+        <li><b>Đủ 4 lớp:</b> người bán, địa chỉ, thời gian, tổng tiền.</li>
+        <li><b>Hai box TOTAL_COST:</b> tên trường và giá trị.</li>
+        <li><b>Score</b> là điểm tin cậy của model, chưa hiệu chỉnh xác suất.</li>
+      </ul>
+    </div>
+  </div>
+  <span class="pill">▶ Demo: web + FastAPI</span>
+  <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
+  <aside>Ở ảnh này giao diện hiển thị đủ bốn nhóm thông tin. Hai box tổng thanh toán tương ứng phần tên trường và phần giá trị. Confidence là điểm model, không phải xác suất đúng đã được hiệu chỉnh.</aside>
+</section>
+
+<section class="slide">
+  <h1 class="band">Demo: confidence cao vẫn có thể bỏ sót</h1>
+  <div class="body">
+    <div class="two media">
+      <div class="shot"><img src="docs/assets/demo_val1.png" alt="Web demo trên ảnh validation 1" onerror="this.outerHTML='&lt;div class=&quot;alt&quot;&gt;Ảnh demo lưu riêng cùng tài liệu trình bày. Chạy notebook 05 để xem giao diện.&lt;/div&gt;'"></div>
+      <ul>
+        <li><b>Hóa đơn dài:</b> nhiều box header có score cao.</li>
+        <li><b>Không có TOTAL_COST</b> ở ngưỡng 0,8.</li>
+        <li>Chỉ nhìn box đã hiện thì không biết còn thiếu trường nào → <b>cần bước kiểm tra tính đầy đủ</b>.</li>
+      </ul>
+    </div>
+  </div>
+  <span class="pill">▶ Demo: web + FastAPI</span>
+  <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
+  <aside>Ảnh hóa đơn dài cho thấy giới hạn: nhiều vùng header có confidence cao nhưng không tìm thấy tổng thanh toán ở ngưỡng đã chọn. Đây là cơ sở cho đề xuất kiểm tra tính đầy đủ.</aside>
+</section>
+
+<section class="slide">
+  <h1 class="band">Triển khai và hướng phát triển</h1>
+  <div class="body">
+    <ul>
+      <li><b>FastAPI + web demo</b> chạy model thật; lỗi đầu vào trả 400 / 413 / 422; CPU p50 7,84 s.</li>
+      <li><b>Vì sao cần kiểm tra tính đầy đủ:</b> tổng tiền đi thẳng vào sổ sách, nhưng model không tự báo "còn thiếu".</li>
+      <li><b>Đề xuất:</b> thiếu trường bắt buộc → gắn nhãn <i>cần kiểm tra</i> trước bước OCR (chưa triển khai).</li>
+      <li><b>Bước tiếp theo:</b> ① xoay ảnh về đúng chiều · ② học thêm ảnh chỉnh sáng/tương phản · ③ OCR + LayoutLM cho dòng tiền.</li>
+    </ul>
+  </div>
+  <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
+  <aside>API đã kiểm file sai, score sai và dự đoán trên ảnh thật; phần lớn thời gian là lúc model xử lý ảnh. Khi nhập liệu hóa đơn, tổng tiền là con số đi thẳng vào sổ sách, nhưng model không tự báo còn thiếu trường nào. Em đề xuất bước kiểm tra tính đầy đủ: thiếu trường bắt buộc thì gắn nhãn cần kiểm tra trước khi sang OCR; phần này chưa triển khai. Ba bước tiếp theo theo nhóm lỗi: xoay ảnh về đúng chiều, học thêm ảnh chỉnh sáng và tương phản, kết hợp OCR với LayoutLM để phân biệt các dòng tiền.</aside>
+</section>
+
+<section class="slide">
+  <h1 class="band">Những nội dung đã học và triển khai</h1>
+  <div class="body two">
+    <div>
+      <p class="col">Đã triển khai</p>
+      <ul>
+        <li><b>Dữ liệu:</b> kiểm định, lọc, manifest có hash.</li>
+        <li><b>Huấn luyện:</b> smoke, overfit, resume, baseline + ablation.</li>
+        <li><b>Đánh giá:</b> AP theo lớp, chọn ngưỡng, phân tích lỗi.</li>
+        <li><b>Export:</b> ONNX, kiểm parity, đo tốc độ.</li>
+        <li><b>Sản phẩm:</b> FastAPI + web demo, repo GitHub có log và báo cáo.</li>
+      </ul>
+    </div>
+    <div>
+      <p class="col">Bài học</p>
+      <ul>
+        <li><b>Kiểm dữ liệu trước</b> khi train: lỗi nhãn và ảnh trùng làm sai mọi con số sau đó.</li>
+        <li><b>Mỗi lần thay một biến</b> để biết cải thiện đến từ đâu, và ghi cả chi phí.</li>
+        <li><b>Chọn trên validation,</b> test chỉ chạy một lần.</li>
+        <li><b>Export phải kiểm parity</b> trước khi nói nhanh hơn.</li>
+        <li><b>Confidence cao chưa có nghĩa là đủ:</b> cần người kiểm tra.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="link">github.com/michellele7491/receipt-field-detector</p>
+  <div class="foot"><span class="who">Lê Thị Minh Tâm</span><span class="rule"></span></div>
+  <aside>Về triển khai, em đã làm đủ chuỗi từ kiểm định dữ liệu, huấn luyện có kiểm soát, đánh giá và phân tích lỗi, export ONNX, tới API và web demo, tất cả có log trên GitHub. Về bài học: kiểm dữ liệu trước khi train; mỗi lần chỉ thay một biến; chọn mọi thứ trên validation và chỉ chạy test một lần; kiểm parity trước khi nói export nhanh hơn; và confidence cao chưa có nghĩa là kết quả đầy đủ, nên hệ thống cần người kiểm tra. Em cảm ơn thầy và các bạn.</aside>
+</section>
+
+</main>
+<nav><button type="button" onclick="show(index-1)" aria-label="Slide trước">←</button><span id="page"></span><button type="button" onclick="show(index+1)" aria-label="Slide sau">→</button><button type="button" onclick="document.body.classList.toggle('notes')">Ghi chú (N)</button></nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let index=0;
+function show(i){index=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=>s.classList.toggle('active',j===index));document.getElementById('page').textContent=`${index+1} / ${slides.length}`;}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')show(index+1);if(e.key==='ArrowLeft')show(index-1);if(e.key.toLowerCase()==='n')document.body.classList.toggle('notes')});
+show(0);
+</script>
+</body>
+</html>
