@@ -17,7 +17,5 @@ outputs/*
 # Receipt screenshots for local presentation; excluded from source release.
 docs/assets/
 
-# Ghi chép cá nhân, không đưa lên repository
+# Ghi chú làm việc, không phát hành
 STATUS.md
-ON_TAP_DU_AN.md
-PRESENTATION.md
